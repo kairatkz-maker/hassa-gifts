@@ -177,12 +177,70 @@
   .product .more[open] summary{ margin-bottom:4px; }
   .product .more .desc + .desc{ margin-top:8px; }
   .product .price{ font-size:.9rem; color:var(--ink-soft); font-variant-numeric:tabular-nums; }
-  .product .order{
-    margin-top:auto; padding-top:10px; align-self:flex-start;
-    color:var(--gold-600); font-size:.88rem; font-weight:600; text-decoration:none;
-    border-bottom:1px solid transparent;
+  .product .opts{ display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+  .product .opts-label{ flex-basis:100%; font-size:.8rem; color:var(--ink-soft); }
+  .product .opt{
+    font:inherit; font-size:.84rem; padding:8px 13px; border-radius:20px; cursor:pointer;
+    border:1px solid var(--line); background:#fff; color:var(--ink);
   }
-  .product .order:hover{ border-bottom-color:var(--gold-600); }
+  .product .opt[aria-pressed="true"]{ background:var(--green-800); color:var(--gold-300); border-color:var(--green-800); }
+  .product .order{
+    margin-top:auto; align-self:flex-start; font:inherit; font-size:.88rem; font-weight:600; cursor:pointer;
+    padding:11px 20px; border:0; border-radius:2px; background:var(--green-800); color:var(--gold-300);
+    transition:background .18s, color .18s;
+  }
+  .product .info > :nth-last-child(2){ margin-bottom:12px; }
+  .product .order:hover{ background:var(--green-700); }
+  .product .order.done{ background:var(--gold-500); color:var(--green-900); }
+
+  /* ---------- cart ---------- */
+  .cart-fab{
+    position:fixed; z-index:50; bottom:calc(14px + env(safe-area-inset-bottom)); left:14px; right:14px;
+    max-width:460px; margin:0 auto; display:flex; align-items:center; gap:10px;
+    padding:14px 18px; border-radius:4px; cursor:pointer; font:inherit; font-weight:600; font-size:.95rem;
+    background:var(--green-900); color:var(--gold-300); border:1px solid rgba(226,202,160,0.45);
+    box-shadow:0 10px 26px rgba(23,43,42,0.35);
+  }
+  .cart-fab[hidden]{ display:none; }
+  .cart-fab b{
+    margin-inline-start:auto; min-width:28px; height:28px; padding:0 8px; border-radius:14px;
+    display:inline-flex; align-items:center; justify-content:center;
+    background:var(--gold-500); color:var(--green-900); font-variant-numeric:tabular-nums;
+  }
+  body.has-cart footer{ padding-bottom:104px; }
+  dialog.cart{
+    border:0; padding:0; width:min(520px,100%); max-width:100%; max-height:86vh; max-height:86dvh;
+    margin:auto auto 0; border-radius:12px 12px 0 0; background:var(--cream-100); color:var(--ink);
+  }
+  dialog.cart[open]{ display:flex; flex-direction:column; }
+  dialog.cart:focus{ outline:none; }
+  dialog.cart::backdrop{ background:rgba(23,43,42,0.6); }
+  @media (min-width:641px){ dialog.cart{ margin:auto; border-radius:6px; } }
+  .cart-head{ display:flex; align-items:center; justify-content:space-between; padding:16px 18px 10px; }
+  .cart-head h2{ font-size:1.35rem; color:var(--ink); }
+  .cart-close{
+    width:40px; height:40px; border:0; background:none; cursor:pointer; font-size:1.7rem; line-height:1; color:var(--ink-soft);
+  }
+  .cart-list{ list-style:none; margin:0; padding:0 18px; overflow:auto; flex:1 1 auto; min-height:0; }
+  .cart-row{ display:flex; align-items:center; gap:12px; padding:12px 0; border-top:1px solid var(--line); }
+  .cart-row img{ width:58px; height:58px; object-fit:cover; border-radius:3px; background:#fff; flex:none; }
+  .cart-text{ flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
+  .cart-text b{ font-weight:600; font-size:.95rem; }
+  .cart-text span{ font-size:.84rem; color:var(--ink-soft); }
+  .step{ display:flex; align-items:center; gap:2px; flex:none; direction:ltr; }
+  .step button{
+    width:38px; height:38px; border-radius:50%; border:1px solid var(--line); background:#fff; color:var(--ink);
+    font:inherit; font-size:1.15rem; line-height:1; cursor:pointer;
+  }
+  .step .qty{ min-width:28px; text-align:center; font-weight:600; font-variant-numeric:tabular-nums; }
+  .cart-empty{ padding:8px 18px 26px; color:var(--ink-soft); }
+  .cart-empty[hidden], .cart-foot[hidden]{ display:none; }
+  .cart-foot{
+    display:flex; flex-direction:column; gap:6px; padding:14px 18px calc(16px + env(safe-area-inset-bottom));
+    border-top:1px solid var(--line);
+  }
+  .cart-foot .btn{ width:100%; padding:15px 20px; font-size:1rem; }
+  .cart-clear{ border:0; background:none; cursor:pointer; font:inherit; font-size:.86rem; color:var(--ink-soft); padding:8px; text-decoration:underline; }
 
   /* phone: one product at a time, large photo, full-width order button */
   @media (max-width:640px){
@@ -196,11 +254,8 @@
     .product h3{ font-size:1.35rem; }
     .product .desc{ font-size:.98rem; }
     .product .price{ font-size:1rem; }
-    .product .order{
-      align-self:stretch; text-align:center; margin-top:12px; padding:13px 16px;
-      background:var(--green-800); color:var(--gold-300); border-radius:2px; border-bottom:0;
-      font-size:.95rem;
-    }
+    .product .order{ align-self:stretch; text-align:center; padding:14px 16px; font-size:.95rem; }
+    .product .opt{ font-size:.92rem; padding:9px 15px; }
     .langs button{ padding:7px 12px; }
   }
 
@@ -289,13 +344,32 @@
   <section class="contact" id="contact">
     <div class="wrap">
       <h2 data-i18n="contact_title">To order</h2>
-      <p data-i18n="contact_text">Write to us on WhatsApp with the name of the piece you like.</p>
+      <p data-i18n="contact_text">Add what you like to the cart and send the order on WhatsApp, or simply write to us.</p>
       <a class="btn btn-gold" id="wa-btn" href="https://wa.me/77756444893" target="_blank" rel="noopener" data-i18n="wa_btn">Write on WhatsApp</a>
       <span class="mail">+7 775 644 4893</span>
     </div>
   </section>
 
 </main>
+
+<button type="button" class="cart-fab" id="cart-open" hidden>
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11H6.2L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+  <span data-i18n="cart">Cart</span>
+  <b id="cart-count">0</b>
+</button>
+
+<dialog class="cart" id="cart" aria-labelledby="cart-title" tabindex="-1">
+  <div class="cart-head">
+    <h2 id="cart-title" data-i18n="cart_title">Your cart</h2>
+    <button type="button" class="cart-close" id="cart-close" aria-label="Close">&times;</button>
+  </div>
+  <ul class="cart-list" id="cart-list"></ul>
+  <p class="cart-empty" id="cart-empty" data-i18n="cart_empty">Your cart is empty. Add a piece you like.</p>
+  <div class="cart-foot" id="cart-foot">
+    <a class="btn btn-gold" id="cart-send" href="https://wa.me/77756444893" target="_blank" rel="noopener" data-i18n="cart_send">Order on WhatsApp</a>
+    <button type="button" class="cart-clear" id="cart-clear" data-i18n="cart_clear">Clear cart</button>
+  </div>
+</dialog>
 
 <footer>
   <div class="wrap"><small>&copy; 2026 Hassa Gifts · hassa.gifts</small></div>
@@ -311,7 +385,9 @@
       desc   - short description: a list of paragraphs per language
       more   - optional longer text, opened with "Read more"
       price  - optional, e.g. "25 000 ₸"
-    The order buttons open WhatsApp at the number in WHATSAPP with the product name filled in.
+      id     - short stable key, used by the cart
+      options- optional list of colour tags the buyer picks from (each is also a photo tag)
+    Products go into a cart; the cart sends the whole list to WhatsApp at the number in WHATSAPP.
   */
   var WHATSAPP = "77756444893";
 
@@ -330,7 +406,7 @@
     panno: [
       {
         photos:["haram-1", { src:"haram-room", tag:"room" }, "haram-2", "haram-3", "panel-back", { src:"haram-box", tag:"box" }, { src:"haram-bag", tag:"box" }],
-        name:{ ar:"المسجد الحرام", en:"Masjid al-Haram", ru:"Мечеть аль-Харам" },
+        id:"haram", name:{ ar:"المسجد الحرام", en:"Masjid al-Haram", ru:"Мечеть аль-Харам" },
         desc:{
           ar:[
             "نقدم لكم بكل احترام تذكاراً يجسد المنظر الجميل لأحد أقدس الأماكن في تاريخ الإسلام — مسجد الحرام بمدينة مكة المكرمة.",
@@ -351,7 +427,7 @@
       },
       {
         photos:["nabawi-1", { src:"nabawi-room", tag:"room" }, "nabawi-2", "nabawi-3", "nabawi-4", "panel-back", { src:"nabawi-box", tag:"box" }],
-        name:{ ar:"المسجد النبوي", en:"Al-Masjid an-Nabawi", ru:"Мечеть Пророка" },
+        id:"nabawi", name:{ ar:"المسجد النبوي", en:"Al-Masjid an-Nabawi", ru:"Мечеть Пророка" },
         desc:{
           ar:[
             "نُهديكم بكل احترام تذكارًا جميلاً يُجسّد روعة المسجد النبوي الشريف، أحد أقدس الأماكن في تاريخ الإسلام.",
@@ -372,7 +448,7 @@
       },
       {
         photos:["dhikr-5", { src:"dhikr-room", tag:"room" }, "dhikr-2", "dhikr-3", "dhikr-4", "dhikr-1", { src:"dhikr-box", tag:"box" }],
-        name:{ ar:"طقم لوحات الذِّكر", en:"Dhikr panel set", ru:"Набор панно «Зикр»" },
+        id:"dhikr", name:{ ar:"طقم لوحات الذِّكر", en:"Dhikr panel set", ru:"Набор панно «Зикр»" },
         desc:{
           ar:[
             "طقم من ثلاث لوحات بارزة بالخط الكوفي المربع: «سبحان الله» و«الحمد لله» و«الله أكبر» — أذكار تُقال بعد كل صلاة.",
@@ -390,7 +466,7 @@
       },
       {
         photos:["mashallah-1", { src:"mashallah-room", tag:"room" }, "mashallah-2", "mashallah-3", "mashallah-4", { src:"mashallah-box", tag:"box" }, { src:"mashallah-bag", tag:"box" }],
-        name:{ ar:"لوحة «ما شاء الله»", en:"“Mashallah” panel", ru:"Панно «Машаллах»" },
+        id:"mashallah", name:{ ar:"لوحة «ما شاء الله»", en:"“Mashallah” panel", ru:"Панно «Машаллах»" },
         desc:{
           ar:[
             "لوحة بارزة تحمل عبارة «ما شاء الله» بالخط الكوفي المربع.",
@@ -410,7 +486,7 @@
     souvenirs: [
       {
         photos:["key-1", { src:"key-room", tag:"room" }, "key-2", "key-3", "key-4", "key-5", { src:"key-box", tag:"box" }],
-        name:{ ar:"مفتاح الكعبة المشرفة", en:"The Key of the Holy Kaaba", ru:"Ключ Святой Каабы" },
+        id:"key", name:{ ar:"مفتاح الكعبة المشرفة", en:"The Key of the Holy Kaaba", ru:"Ключ Святой Каабы" },
         desc:{
           ar:[
             "ونحن بكل فخر وإجلال نقدم لكم نسخة من مفتاح الكعبة المشرفة مع ستار بابها. إنها هدية تعبّر عن أعمق معاني الاحترام، ونرجو أن تكون لكم تذكارًا يذكركم بعظمة هذا المكان المقدس، ويديم عليكم الخير والبركة.",
@@ -464,6 +540,7 @@
           { src:"makkah-silver-front", tag:"silver" }, { src:"makkah-silver-back", tag:"silver" },
           { src:"makkah-gold-box", tag:"box" }, { src:"makkah-silver-box", tag:"box" }
         ],
+        id:"makkah", options:["gold", "silver"],
         name:{ ar:"معلّقة «مكة»", en:"“Makkah” pendant", ru:"Подвеска «Мекка»" },
         desc:{
           ar:[
@@ -486,6 +563,7 @@
           { src:"madinah-silver-front", tag:"silver" }, { src:"madinah-silver-back", tag:"silver" },
           { src:"madinah-gold-box", tag:"box" }, { src:"madinah-silver-box", tag:"box" }
         ],
+        id:"madinah", options:["gold", "silver"],
         name:{ ar:"معلّقة «المدينة»", en:"“Madinah” pendant", ru:"Подвеска «Медина»" },
         desc:{
           ar:[
@@ -504,7 +582,7 @@
       },
       {
         photos:["barakah-1", { src:"barakah-room", tag:"room" }, "barakah-2", "barakah-3", "barakah-4", { src:"barakah-box", tag:"box" }, { src:"barakah-box2", tag:"box" }],
-        name:{ ar:"Bowl of Barakah", en:"Bowl of Barakah", ru:"Bowl of Barakah" },
+        id:"barakah", name:{ ar:"Bowl of Barakah", en:"Bowl of Barakah", ru:"Bowl of Barakah" },
         desc:{
           ar:[
             "«Bowl of Barakah» أي وعاء البركة: إناء زخرفي يُهدى تمنّيًا للخير والبركة في البيت.",
@@ -528,18 +606,19 @@
           { src:"rug-rose-1", tag:"rose" }, { src:"rug-ivory-1", tag:"ivory" }, { src:"rug-red-1", tag:"red" },
           { src:"rug-black-1", tag:"black" }, { src:"rug-blackgold-1", tag:"blackgold" }, { src:"rug-case", tag:"box" }
         ],
+        id:"rug", options:["navy", "burgundy", "rose", "ivory", "red", "black", "blackgold"],
         name:{ ar:"سجادة صلاة", en:"Prayer rug", ru:"Молитвенный коврик" },
         desc:{
           ar:[
-            "سجادة صلاة بتصميم المحراب أو الزهور، بسبعة ألوان: كحلي، عنّابي، وردي، عاجي، أحمر، أسود، وأسود مع ذهبي. مرّر الصور لرؤية كل لون، واذكر اللون عند الطلب.",
+            "سجادة صلاة بتصميم المحراب أو الزهور، بسبعة ألوان: كحلي، عنّابي، وردي، عاجي، أحمر، أسود، وأسود مع ذهبي. مرّر الصور لرؤية كل لون، واختر لونك أدناه.",
             RUG_NOTE.ar
           ],
           en:[
-            "A prayer rug with a mihrab or floral design, in seven colours: navy, burgundy, rose, ivory, red, black, and black with gold. Swipe the photos to see each one, and tell us the colour when you order.",
+            "A prayer rug with a mihrab or floral design, in seven colours: navy, burgundy, rose, ivory, red, black, and black with gold. Swipe the photos to see each one, and choose your colour below.",
             RUG_NOTE.en
           ],
           ru:[
-            "Молитвенный коврик с михрабом или цветочным узором, в семи расцветках: тёмно-синий, бордовый, розовый, слоновая кость, красный, чёрный и чёрный с золотом. Листайте фото, чтобы увидеть каждую, и укажите цвет при заказе.",
+            "Молитвенный коврик с михрабом или цветочным узором, в семи расцветках: тёмно-синий, бордовый, розовый, слоновая кость, красный, чёрный и чёрный с золотом. Листайте фото, чтобы увидеть каждую, и выберите цвет ниже.",
             RUG_NOTE.ru
           ]
         }
@@ -554,8 +633,9 @@
       cta_panno:"اللوحات الإسلامية", cta_souvenirs:"الهدايا التذكارية", cta_rugs:"سجادات الصلاة",
       panno_title:"لوحات إسلامية", souv_title:"هدايا تذكارية", rugs_title:"سجادات الصلاة",
       available_now:"المتوفر حاليًا",
-      order:"اطلب", photo_soon:"الصورة قريبًا", box:"العلبة", room:"في البيت", gold:"ذهبي", silver:"فضي", navy:"كحلي", burgundy:"عنّابي", rose:"وردي", ivory:"عاجي", red:"أحمر", black:"أسود", blackgold:"أسود وذهبي", more:"اقرأ المزيد", box_soon:"صورة العلبة قريبًا", prev:"السابق", next:"التالي",
-      contact_title:"للطلب", contact_text:"راسلنا على واتساب واذكر اسم القطعة التي أعجبتك.",
+      add:"أضف إلى السلة", added:"أُضيف ✓", cart:"السلة", cart_title:"سلة الطلب", cart_empty:"السلة فارغة. أضف القطعة التي أعجبتك.", cart_send:"اطلب عبر واتساب", cart_clear:"إفراغ السلة", colour:"اللون", close:"إغلاق", less:"أقل", plus:"أكثر",
+      photo_soon:"الصورة قريبًا", box:"العلبة", room:"في البيت", gold:"ذهبي", silver:"فضي", navy:"كحلي", burgundy:"عنّابي", rose:"وردي", ivory:"عاجي", red:"أحمر", black:"أسود", blackgold:"أسود وذهبي", more:"اقرأ المزيد", box_soon:"صورة العلبة قريبًا", prev:"السابق", next:"التالي",
+      contact_title:"للطلب", contact_text:"أضف ما أعجبك إلى السلة وأرسل الطلب عبر واتساب، أو راسلنا مباشرة.",
       wa_btn:"راسلنا على واتساب", order_msg:"السلام عليكم، أود طلب:",
       title:"Hassa Gifts — لوحات إسلامية وهدايا تذكارية وسجادات صلاة"
     },
@@ -565,8 +645,9 @@
       cta_panno:"Islamic panels", cta_souvenirs:"Souvenirs", cta_rugs:"Prayer rugs",
       panno_title:"Islamic panels", souv_title:"Souvenirs", rugs_title:"Prayer rugs",
       available_now:"Available now",
-      order:"Order", photo_soon:"Photo coming soon", box:"Box", room:"At home", gold:"Gold", silver:"Silver", navy:"Navy", burgundy:"Burgundy", rose:"Rose", ivory:"Ivory", red:"Red", black:"Black", blackgold:"Black and gold", more:"Read more", box_soon:"Box photo coming soon", prev:"Previous photo", next:"Next photo",
-      contact_title:"To order", contact_text:"Write to us on WhatsApp with the name of the piece you like.",
+      add:"Add to cart", added:"Added ✓", cart:"Cart", cart_title:"Your cart", cart_empty:"Your cart is empty. Add a piece you like.", cart_send:"Order on WhatsApp", cart_clear:"Clear cart", colour:"Colour", close:"Close", less:"One fewer", plus:"One more",
+      photo_soon:"Photo coming soon", box:"Box", room:"At home", gold:"Gold", silver:"Silver", navy:"Navy", burgundy:"Burgundy", rose:"Rose", ivory:"Ivory", red:"Red", black:"Black", blackgold:"Black and gold", more:"Read more", box_soon:"Box photo coming soon", prev:"Previous photo", next:"Next photo",
+      contact_title:"To order", contact_text:"Add what you like to the cart and send the order on WhatsApp, or simply write to us.",
       wa_btn:"Write on WhatsApp", order_msg:"Hello, I would like to order:",
       title:"Hassa Gifts — Islamic panels, souvenirs and prayer rugs"
     },
@@ -576,8 +657,9 @@
       cta_panno:"Исламские панно", cta_souvenirs:"Сувениры", cta_rugs:"Молитвенные коврики",
       panno_title:"Исламские панно", souv_title:"Сувениры", rugs_title:"Молитвенные коврики",
       available_now:"Сейчас в наличии",
-      order:"Заказать", photo_soon:"Фото скоро", box:"Коробка", room:"В интерьере", gold:"Золото", silver:"Серебро", navy:"Синий", burgundy:"Бордовый", rose:"Розовый", ivory:"Слоновая кость", red:"Красный", black:"Чёрный", blackgold:"Чёрный с золотом", more:"Подробнее", box_soon:"Фото коробки скоро", prev:"Предыдущее фото", next:"Следующее фото",
-      contact_title:"Чтобы заказать", contact_text:"Напишите нам в WhatsApp и укажите название изделия, которое вам понравилось.",
+      add:"В корзину", added:"Добавлено ✓", cart:"Корзина", cart_title:"Ваша корзина", cart_empty:"Корзина пуста. Добавьте понравившееся изделие.", cart_send:"Заказать в WhatsApp", cart_clear:"Очистить корзину", colour:"Цвет", close:"Закрыть", less:"Меньше", plus:"Больше",
+      photo_soon:"Фото скоро", box:"Коробка", room:"В интерьере", gold:"Золото", silver:"Серебро", navy:"Синий", burgundy:"Бордовый", rose:"Розовый", ivory:"Слоновая кость", red:"Красный", black:"Чёрный", blackgold:"Чёрный с золотом", more:"Подробнее", box_soon:"Фото коробки скоро", prev:"Предыдущее фото", next:"Следующее фото",
+      contact_title:"Чтобы заказать", contact_text:"Добавьте понравившееся в корзину и отправьте заказ в WhatsApp или просто напишите нам.",
       wa_btn:"Написать в WhatsApp", order_msg:"Здравствуйте, хочу заказать:",
       title:"Hassa Gifts — исламские панно, сувениры и молитвенные коврики"
     }
@@ -660,6 +742,9 @@
       go(idx + (forward ? 1 : -1));
     });
     mark(0);
+    gallery.showTag = function(tag){
+      for (var i = 0; i < slides.length; i++) if (slides[i].tag === tag) { go(i); return; }
+    };
     return gallery;
   }
 
@@ -675,7 +760,8 @@
           var one = typeof photo === "string" ? { src:photo } : photo;
           return { src: one.src ? "images/p/" + one.src + ".webp" : "", tag: one.tag || "" };
         });
-        card.appendChild(buildGallery(slides, name, dict));
+        var gallery = buildGallery(slides, name, dict);
+        card.appendChild(gallery);
 
         var info = el("div", "info");
         info.appendChild(el("h3", "", name));
@@ -689,9 +775,30 @@
           info.appendChild(details);
         }
         if (item.price) info.appendChild(el("span", "price", item.price));
-        var order = el("a", "order", dict.order);
-        order.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(dict.order_msg + " " + name);
-        order.target = "_blank"; order.rel = "noopener";
+        if (item.options){
+          var opts = el("div", "opts");
+          opts.setAttribute("role", "group"); opts.setAttribute("aria-label", dict.colour);
+          opts.appendChild(el("span", "opts-label", dict.colour));
+          var picked = chosen[item.id] || item.options[0];
+          item.options.forEach(function(option){
+            var chip = el("button", "opt", dict[option]); chip.type = "button";
+            chip.setAttribute("aria-pressed", option === picked ? "true" : "false");
+            chip.addEventListener("click", function(){
+              chosen[item.id] = option;
+              opts.querySelectorAll(".opt").forEach(function(other){ other.setAttribute("aria-pressed", other === chip ? "true" : "false"); });
+              if (gallery.showTag) gallery.showTag(option);
+            });
+            opts.appendChild(chip);
+          });
+          info.appendChild(opts);
+        }
+        var order = el("button", "order", dict.add); order.type = "button";
+        order.addEventListener("click", function(){
+          addToCart(item.id, item.options ? (chosen[item.id] || item.options[0]) : "");
+          order.textContent = dict.added; order.classList.add("done");
+          clearTimeout(order.timer);
+          order.timer = setTimeout(function(){ order.textContent = dict.add; order.classList.remove("done"); }, 1400);
+        });
         info.appendChild(order);
         card.appendChild(info);
 
@@ -699,6 +806,92 @@
       });
     });
   }
+
+  /* ---------- cart ---------- */
+  var CART_KEY = "hassa-cart-1";
+  var chosen = {};            // product id -> colour picked on its card
+  var cart = [];              // rows of { id, opt, qty }
+  var current = { lang:"ar", dict:translations.ar };
+  var cartDialog = document.getElementById("cart");
+
+  function findProduct(id){
+    var found = null;
+    Object.keys(products).forEach(function(group){
+      products[group].forEach(function(item){ if (item.id === id) found = item; });
+    });
+    return found;
+  }
+  function loadCart(){
+    try {
+      var rows = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+      cart = (Array.isArray(rows) ? rows : []).filter(function(row){
+        var item = row && findProduct(row.id);
+        if (!item || !(row.qty > 0)) return false;
+        return item.options ? item.options.indexOf(row.opt) >= 0 : !row.opt;
+      }).map(function(row){ return { id:row.id, opt:row.opt || "", qty:Math.min(99, Math.floor(row.qty)) }; });
+    } catch (e) { cart = []; }
+  }
+  function saveCart(){ try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) {} }
+  function addToCart(id, opt){
+    var row = cart.filter(function(r){ return r.id === id && r.opt === opt; })[0];
+    if (row) row.qty = Math.min(99, row.qty + 1); else cart.push({ id:id, opt:opt, qty:1 });
+    saveCart(); renderCart();
+  }
+  function changeQty(row, delta){
+    row.qty += delta;
+    if (row.qty < 1) cart.splice(cart.indexOf(row), 1);
+    if (row.qty > 99) row.qty = 99;
+    saveCart(); renderCart();
+  }
+  function cartMessage(){
+    var lang = current.lang, dict = current.dict;
+    var lines = cart.map(function(row, i){
+      var text = (i + 1) + ". " + (findProduct(row.id).name[lang] || findProduct(row.id).name.en);
+      if (row.opt) text += " (" + dict[row.opt] + ")";
+      return text + " × " + row.qty;
+    });
+    return dict.order_msg + "\n" + lines.join("\n");
+  }
+  function renderCart(){
+    var lang = current.lang, dict = current.dict;
+    var total = cart.reduce(function(sum, row){ return sum + row.qty; }, 0);
+    var open = document.getElementById("cart-open");
+    open.hidden = total === 0;
+    document.body.classList.toggle("has-cart", total > 0);
+    document.getElementById("cart-count").textContent = total;
+    document.getElementById("cart-close").setAttribute("aria-label", dict.close);
+
+    var list = document.getElementById("cart-list");
+    list.textContent = "";
+    cart.forEach(function(row){
+      var item = findProduct(row.id), name = item.name[lang] || item.name.en;
+      var line = el("li", "cart-row");
+      var first = item.photos[0], thumb = el("img");
+      if (item.options) item.photos.forEach(function(photo){ if (photo.tag === row.opt && thumb.src === "") thumb.src = "images/p/" + photo.src + ".webp"; });
+      if (thumb.getAttribute("src") == null) thumb.src = "images/p/" + (typeof first === "string" ? first : first.src) + ".webp";
+      thumb.alt = "";
+      line.appendChild(thumb);
+      var text = el("div", "cart-text");
+      text.appendChild(el("b", "", name));
+      if (row.opt) text.appendChild(el("span", "", dict[row.opt]));
+      line.appendChild(text);
+      var step = el("div", "step");
+      var less = el("button", "", "\u2212"); less.type = "button"; less.setAttribute("aria-label", dict.less + " — " + name);
+      var more = el("button", "", "+"); more.type = "button"; more.setAttribute("aria-label", dict.plus + " — " + name);
+      less.addEventListener("click", function(){ changeQty(row, -1); });
+      more.addEventListener("click", function(){ changeQty(row, 1); });
+      step.appendChild(less); step.appendChild(el("span", "qty", String(row.qty))); step.appendChild(more);
+      line.appendChild(step);
+      list.appendChild(line);
+    });
+    document.getElementById("cart-empty").hidden = total > 0;
+    document.getElementById("cart-foot").hidden = total === 0;
+    document.getElementById("cart-send").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(cartMessage());
+  }
+  document.getElementById("cart-open").addEventListener("click", function(){ cartDialog.showModal(); cartDialog.focus(); });
+  document.getElementById("cart-close").addEventListener("click", function(){ cartDialog.close(); });
+  cartDialog.addEventListener("click", function(event){ if (event.target === cartDialog) cartDialog.close(); });
+  document.getElementById("cart-clear").addEventListener("click", function(){ cart = []; saveCart(); renderCart(); });
 
   function applyLang(lang){
     if (!translations[lang]) lang = "ar";
@@ -714,7 +907,9 @@
     document.querySelectorAll(".langs button").forEach(function(btn){
       btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
     });
+    current = { lang:lang, dict:dict };
     renderProducts(lang, dict);
+    renderCart();
     document.title = dict.title;
 
     try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) {}
@@ -724,6 +919,31 @@
     btn.addEventListener("click", function(){ applyLang(btn.getAttribute("data-lang")); });
   });
 
+  /* On a phone the order buttons hand over to the WhatsApp app itself, skipping the wa.me
+     "continue to chat" page. If the app does not take over within a few seconds (not installed),
+     the ordinary wa.me link opens instead. Computers keep the wa.me link. */
+  var ua = navigator.userAgent || "";
+  var IS_PHONE = /Android|iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var leftPage = false, fallbackTimer = null;
+  function markLeft(){ leftPage = true; if (fallbackTimer) { clearTimeout(fallbackTimer); fallbackTimer = null; } }
+  document.addEventListener("visibilitychange", function(){ if (document.hidden) markLeft(); });
+  window.addEventListener("pagehide", markLeft);
+  window.addEventListener("blur", markLeft);
+  document.addEventListener("click", function(event){
+    var link = event.target.closest ? event.target.closest('a[href^="https://wa.me/"]') : null;
+    if (!link || !IS_PHONE) return;
+    event.preventDefault();
+    var web = link.href, query = web.split("?")[1];
+    leftPage = false;
+    if (fallbackTimer) clearTimeout(fallbackTimer);
+    fallbackTimer = setTimeout(function(){
+      fallbackTimer = null;
+      if (!leftPage && !document.hidden) window.location.href = web;
+    }, 2500);
+    window.location.href = "whatsapp://send?phone=" + WHATSAPP + (query ? "&" + query : "");
+  });
+
+  loadCart();
   var saved = "ar";
   try { saved = localStorage.getItem(STORAGE_KEY) || "ar"; } catch (e) {}
   applyLang(saved);
