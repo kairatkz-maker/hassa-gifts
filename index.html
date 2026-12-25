@@ -5,6 +5,7 @@
 <title>Hassa Gifts</title>
 <meta name="claude:search" content="A simple trilingual (Arabic, English, Russian) catalog page for Hassa Gifts, a brand selling Islamic wall panels (panno), souvenir gifts and prayer rugs. A short dark green and gold opening with the hexagon monogram, then three product grids to scroll through, each product with a swipeable photo gallery of up to six photos including its box, a description, and an order button that opens WhatsApp. Resembles a small boutique shop storefront page.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no">
 <meta name="description" content="Hassa Gifts — Islamic wall panels, souvenir gifts and prayer rugs. hassa.gifts">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -266,7 +267,8 @@
   }
   .contact h2{ font-size:clamp(1.5rem,3vw,2rem); color:var(--cream-100); }
   .contact p{ color:var(--gold-300); opacity:.9; margin:8px auto 22px; max-width:460px; }
-  .contact .mail{ display:block; margin-top:14px; color:var(--cream-100); font-size:1rem; direction:ltr; unicode-bidi:isolate; }
+  .contact .mail, .contact .mail a{ color:#fff; text-decoration:none; }
+  .contact .mail{ display:block; margin-top:14px; font-size:1.05rem; font-weight:600; letter-spacing:.02em; direction:ltr; unicode-bidi:isolate; }
 
   footer{ background:var(--green-900); color:rgba(251,247,239,0.6); padding:22px 0; border-top:1px solid rgba(239,225,194,0.1); }
   footer .wrap{ display:flex; justify-content:center; }
@@ -346,7 +348,7 @@
       <h2 data-i18n="contact_title">To order</h2>
       <p data-i18n="contact_text">Add what you like to the cart and send the order on WhatsApp, or simply write to us.</p>
       <a class="btn btn-gold" id="wa-btn" href="https://wa.me/77756444893" target="_blank" rel="noopener" data-i18n="wa_btn">Write on WhatsApp</a>
-      <span class="mail">+7 775 644 4893</span>
+      <a class="mail" href="tel:+77756444893">+7 775 644 4893</a>
     </div>
   </section>
 
