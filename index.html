@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>Hassa Gifts</title>
+<meta name="claude:search" content="A simple trilingual (Arabic, English, Russian) catalog page for Hassa Gifts, a brand selling Islamic wall panels (panno), souvenir gifts and prayer rugs. A short dark green and gold opening with the hexagon monogram, then three product grids to scroll through, each product with a swipeable photo gallery of up to six photos including its box, a description, and an order button that opens WhatsApp. Resembles a small boutique shop storefront page.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Hassa Gifts — Islamic wall panels, souvenir gifts and prayer rugs. hassa.gifts">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Montserrat:wght@400;500;600&family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    /* brand palette, sampled from the Hassa Gifts mark; layout: short opener, then three product grids */
+    --green-900:#172b2a;
+    --green-800:#1f3b3a;
+    --green-700:#2a4c4c;
+    --gold-300:#efe1c2;
+    --gold-400:#e2caa0;
+    --gold-500:#d2b786;
+    --gold-600:#a98652;
+    --cream-100:#fbf7ef;
+    --cream-200:#f4ecdc;
+    --ink:#22302f;
+    --ink-soft:#4b5b59;
+    --line:rgba(34,48,47,0.12);
+
+    --font-display:'Cormorant Garamond', 'Noto Serif', serif;
+    --font-body:'Montserrat', 'Noto Sans', sans-serif;
+
+    color-scheme: light;
+  }
+  :root[dir="rtl"]{
+    --font-display:'Amiri', 'Noto Serif Arabic', serif;
+    --font-body:'Tajawal', 'Noto Sans Arabic', sans-serif;
+  }
+
+  *,*::before,*::after{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    background:var(--cream-100);
+    color:var(--ink);
+    font-family:var(--font-body);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{ max-width:100%; display:block; }
+  button{ font:inherit; }
+  h1,h2,h3{ font-family:var(--font-display); font-weight:600; margin:0; text-wrap:balance; }
+  :root[dir="rtl"] :is(h1,h2,h3){ font-weight:700; }
+  p{ margin:0; }
+
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 28px; }
+  @media (max-width:640px){ .wrap{ padding:0 16px; } }
+
+  /* ---------- header ---------- */
+  .site-header{
+    position:sticky; top:0; z-index:40;
+    background:rgba(23,43,42,0.96);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(239,225,194,0.14);
+  }
+  .site-header .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    padding-top:12px; padding-bottom:12px; gap:16px;
+  }
+  /* the language buttons stay on the right in every language */
+  nav.main-nav{ display:flex; align-items:center; justify-content:space-between; gap:26px; flex:1; direction:ltr; }
+  html[dir="rtl"] nav.main-nav .nav-links{ direction:rtl; }
+  nav.main-nav .nav-links{ display:flex; gap:26px; }
+  nav.main-nav a{
+    color:var(--cream-200); text-decoration:none; font-size:.9rem; opacity:.9;
+    transition:color .15s, opacity .15s;
+  }
+  nav.main-nav a:hover{ opacity:1; color:var(--gold-300); }
+  @media (max-width:760px){ nav.main-nav .nav-links{ display:none; } nav.main-nav{ justify-content:flex-end; } }
+
+  .langs{ display:flex; gap:4px; }
+  .langs button{
+    background:none; border:1px solid rgba(239,225,194,0.3); color:var(--gold-300);
+    padding:4px 10px; border-radius:20px; cursor:pointer;
+    font-family:'Montserrat', sans-serif; font-size:.68rem; letter-spacing:.1em;
+    transition:background .15s, color .15s, border-color .15s;
+  }
+  .langs button[lang="ar"]{ letter-spacing:0; font-family:'Tajawal', sans-serif; font-size:.78rem; }
+  .langs button:hover{ border-color:var(--gold-400); }
+  .langs button.active{ background:var(--gold-500); color:var(--green-900); border-color:var(--gold-500); font-weight:600; }
+
+  /* ---------- opener ---------- */
+  .hero{
+    color:var(--cream-100); text-align:center;
+    background:
+      radial-gradient(800px 380px at 50% -20%, rgba(210,183,134,0.14), transparent 60%),
+      linear-gradient(175deg, var(--green-900) 0%, var(--green-800) 55%, var(--green-700) 100%);
+    padding:44px 0 48px;
+  }
+  .hero .mark{ height:104px; width:auto; margin:0 auto 22px; }
+  .hero h1{ font-size:clamp(1.55rem,3.6vw,2.3rem); color:var(--cream-100); margin-bottom:26px; }
+  .jump{ display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding:12px 26px; border-radius:2px; font-size:.9rem; font-weight:600;
+    text-decoration:none; cursor:pointer; border:1px solid transparent;
+    transition:background .18s, color .18s, border-color .18s;
+  }
+  .btn-gold{ background:var(--gold-500); color:var(--green-900); }
+  .btn-gold:hover{ background:var(--gold-400); }
+  .btn-outline{ border-color:rgba(239,225,194,0.5); color:var(--gold-300); }
+  .btn-outline:hover{ border-color:var(--gold-400); background:rgba(239,225,194,0.08); }
+
+  /* ---------- catalog ---------- */
+  .catalog{ padding:52px 0 60px; scroll-margin-top:60px; }
+  .catalog.alt{ background:var(--cream-200); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .catalog-head{ display:flex; align-items:baseline; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:26px; }
+  .catalog-head h2{ font-size:clamp(1.5rem,3vw,2rem); color:var(--ink); }
+  .catalog-head .count{ font-size:.85rem; color:var(--gold-600); font-weight:500; }
+
+  .grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(300px,1fr)); gap:22px; align-items:start; }
+  @media (max-width:640px){ .grid{ grid-template-columns:1fr; gap:20px; } }
+
+  .product{
+    background:var(--cream-100); border:1px solid var(--line); border-radius:4px;
+    overflow:hidden; display:flex; flex-direction:column;
+  }
+  .catalog:not(.alt) .product{ background:#fffdf8; }
+  .product{ min-width:0; }
+  .gallery{ position:relative; background:var(--green-800); }
+  .gallery .track{
+    display:flex; overflow-x:auto; scroll-snap-type:x mandatory; position:relative;
+    scrollbar-width:none; overscroll-behavior-x:contain;
+  }
+  .gallery .track::-webkit-scrollbar{ display:none; }
+  .gallery .slide{
+    flex:0 0 100%; min-width:0; aspect-ratio:1/1; scroll-snap-align:start;
+    display:grid; place-items:center; position:relative; overflow:hidden;
+  }
+  .gallery .slide.has-shot{ background:#fff; }
+  .gallery .slide img.shot{ position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
+  .gallery .empty{ display:grid; justify-items:center; gap:12px; color:var(--gold-300); font-size:.8rem; opacity:.75; }
+  .gallery .empty img{ height:54px; opacity:.55; }
+  .gallery .badge{
+    position:absolute; top:10px; inset-inline-start:10px;
+    background:var(--gold-500); color:var(--green-900);
+    font-size:.74rem; font-weight:600; padding:3px 11px; border-radius:20px;
+  }
+  .gallery .nav{
+    position:absolute; top:50%; transform:translateY(-50%);
+    width:38px; height:38px; border-radius:50%; border:0; padding:0;
+    background:rgba(23,43,42,0.62); color:var(--gold-300); cursor:pointer;
+    display:grid; place-items:center; font-size:1.3rem; line-height:1;
+  }
+  .gallery .nav.prev{ inset-inline-start:8px; }
+  .gallery .nav.next{ inset-inline-end:8px; }
+  .gallery .nav span{ display:block; margin-top:-3px; }
+  :root[dir="rtl"] .gallery .nav span{ transform:scaleX(-1); }
+  .gallery .nav[disabled]{ opacity:.25; cursor:default; }
+  .gallery .dots{
+    position:absolute; bottom:10px; left:50%; transform:translateX(-50%);
+    display:flex; justify-content:center; gap:6px; pointer-events:none;
+    background:rgba(23,43,42,0.55); padding:5px 9px; border-radius:20px;
+  }
+  .gallery .dots i{ width:7px; height:7px; border-radius:50%; background:rgba(239,225,194,0.4); }
+  .gallery .dots i.on{ background:var(--gold-400); }
+  .product .info{ padding:14px 16px 16px; display:flex; flex-direction:column; gap:4px; flex:1; }
+  .product h3{ font-size:1.15rem; color:var(--ink); }
+  .product .desc{ font-size:.9rem; color:var(--ink-soft); line-height:1.5; }
+  .product .desc + .desc{ margin-top:4px; }
+  .product .more{ margin-top:6px; }
+  .product .more summary{
+    cursor:pointer; color:var(--gold-600); font-size:.88rem; font-weight:600;
+    padding:6px 0; list-style-position:inside;
+  }
+  .product .more[open] summary{ margin-bottom:4px; }
+  .product .more .desc + .desc{ margin-top:8px; }
+  .product .price{ font-size:.9rem; color:var(--ink-soft); font-variant-numeric:tabular-nums; }
+  .product .order{
+    margin-top:auto; padding-top:10px; align-self:flex-start;
+    color:var(--gold-600); font-size:.88rem; font-weight:600; text-decoration:none;
+    border-bottom:1px solid transparent;
+  }
+  .product .order:hover{ border-bottom-color:var(--gold-600); }
+
+  /* phone: one product at a time, large photo, full-width order button */
+  @media (max-width:640px){
+    .hero{ padding:30px 0 34px; }
+    .hero .mark{ height:84px; margin-bottom:16px; }
+    .hero h1{ margin-bottom:20px; }
+    .jump .btn{ flex:1 1 140px; }
+    .catalog{ padding:34px 0 40px; }
+    .catalog-head{ margin-bottom:18px; }
+    .product .info{ padding:16px 16px 18px; gap:6px; }
+    .product h3{ font-size:1.35rem; }
+    .product .desc{ font-size:.98rem; }
+    .product .price{ font-size:1rem; }
+    .product .order{
+      align-self:stretch; text-align:center; margin-top:12px; padding:13px 16px;
+      background:var(--green-800); color:var(--gold-300); border-radius:2px; border-bottom:0;
+      font-size:.95rem;
+    }
+    .langs button{ padding:7px 12px; }
+  }
+
+  /* ---------- contact ---------- */
+  .contact{
+    background:linear-gradient(180deg, var(--green-800), var(--green-900));
+    color:var(--cream-100); text-align:center; padding:56px 0 60px; scroll-margin-top:60px;
+  }
+  .contact h2{ font-size:clamp(1.5rem,3vw,2rem); color:var(--cream-100); }
+  .contact p{ color:var(--gold-300); opacity:.9; margin:8px auto 22px; max-width:460px; }
+  .contact .mail{ display:block; margin-top:14px; color:var(--cream-100); font-size:1rem; direction:ltr; unicode-bidi:isolate; }
+
+  footer{ background:var(--green-900); color:rgba(251,247,239,0.6); padding:22px 0; border-top:1px solid rgba(239,225,194,0.1); }
+  footer .wrap{ display:flex; justify-content:center; }
+  footer small{ font-size:.78rem; direction:ltr; }
+
+  a:focus-visible, button:focus-visible{ outline:2px solid var(--gold-400); outline-offset:3px; }
+  @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } *{ transition:none !important; } }
+  ::selection{ background:var(--gold-500); color:var(--green-900); }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <nav class="main-nav">
+      <span class="nav-links">
+        <a href="#panno" data-i18n="nav_panno">Panels</a>
+        <a href="#souvenirs" data-i18n="nav_souvenirs">Souvenirs</a>
+        <a href="#rugs" data-i18n="nav_rugs">Prayer rugs</a>
+        <a href="#contact" data-i18n="nav_contact">Contact</a>
+      </span>
+      <div class="langs" role="group" aria-label="Language">
+        <button type="button" data-lang="ar" lang="ar" class="active">عربي</button>
+        <button type="button" data-lang="en">EN</button>
+        <button type="button" data-lang="ru">RU</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <img class="mark" src="images/logo-full.png" alt="Hassa Gifts">
+      <h1 data-i18n="hero_title">Unique Islamic gifts</h1>
+      <div class="jump">
+        <a href="#panno" class="btn btn-gold" data-i18n="cta_panno">Islamic panels</a>
+        <a href="#souvenirs" class="btn btn-outline" data-i18n="cta_souvenirs">Souvenirs</a>
+        <a href="#rugs" class="btn btn-outline" data-i18n="cta_rugs">Prayer rugs</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="catalog" id="panno">
+    <div class="wrap">
+      <div class="catalog-head">
+        <h2 data-i18n="panno_title">Islamic panels</h2>
+        <span class="count" data-i18n="available_now">Available now</span>
+      </div>
+      <div class="grid" data-grid="panno"></div>
+    </div>
+  </section>
+
+  <section class="catalog alt" id="souvenirs">
+    <div class="wrap">
+      <div class="catalog-head">
+        <h2 data-i18n="souv_title">Souvenirs</h2>
+        <span class="count" data-i18n="available_now">Available now</span>
+      </div>
+      <div class="grid" data-grid="souvenirs"></div>
+    </div>
+  </section>
+
+  <section class="catalog" id="rugs">
+    <div class="wrap">
+      <div class="catalog-head">
+        <h2 data-i18n="rugs_title">Prayer rugs</h2>
+        <span class="count" data-i18n="available_now">Available now</span>
+      </div>
+      <div class="grid" data-grid="rugs"></div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <h2 data-i18n="contact_title">To order</h2>
+      <p data-i18n="contact_text">Write to us on WhatsApp with the name of the piece you like.</p>
+      <a class="btn btn-gold" id="wa-btn" href="https://wa.me/77756444893" target="_blank" rel="noopener" data-i18n="wa_btn">Write on WhatsApp</a>
+      <span class="mail">+7 775 644 4893</span>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap"><small>&copy; 2026 Hassa Gifts · hassa.gifts</small></div>
+</footer>
+
+<script>
+(function(){
+  /*
+    PRODUCTS. To add or change one, put its photos in images/p/, then fill in:
+      photos - file names without ".webp", in the order to show them; write
+               { src:"name", tag:"box" } to label a photo (tags: box, gold, silver, and the rug colours)
+      name   - in the three languages
+      desc   - short description: a list of paragraphs per language
+      more   - optional longer text, opened with "Read more"
+      price  - optional, e.g. "25 000 ₸"
+    The order buttons open WhatsApp at the number in WHATSAPP with the product name filled in.
+  */
+  var WHATSAPP = "77756444893";
+
+  /* shared lines */
+  var PANEL_NOTE = {
+    ar:"المادة: بوليريزين. معه مصباح صغير يعمل بالبطارية يُثبَّت في أعلى الإطار من الداخل، ويُشغَّل ويُطفأ بلمسة إصبع. يأتي في علبة خضراء من Hassa Gifts مع كيس مطابق.",
+    en:"Material: polyresin. It comes with a small battery light that sits inside the top of the frame and turns on and off at a touch. Packed in a green Hassa Gifts box with a matching bag.",
+    ru:"Материал: полирезин. В комплекте небольшой светильник на батарейке: он крепится внутри в верхней части рамы и включается касанием. Поставляется в зелёной коробке Hassa Gifts с пакетом."
+  };
+  var RUG_NOTE = {
+    ar:"وبر ناعم بأهداب بلون كريمي. تأتي مطوية في حقيبة هدايا خضراء من Hassa Gifts بمقبض.",
+    en:"Soft pile with a cream fringe. It comes folded in a green Hassa Gifts case with a handle.",
+    ru:"Мягкий ворс и кремовая бахрома. Поставляется сложенным в зелёном кейсе Hassa Gifts с ручкой."
+  };
+  var products = {
+    panno: [
+      {
+        photos:["haram-1", { src:"haram-room", tag:"room" }, "haram-2", "haram-3", "panel-back", { src:"haram-box", tag:"box" }, { src:"haram-bag", tag:"box" }],
+        name:{ ar:"المسجد الحرام", en:"Masjid al-Haram", ru:"Мечеть аль-Харам" },
+        desc:{
+          ar:[
+            "نقدم لكم بكل احترام تذكاراً يجسد المنظر الجميل لأحد أقدس الأماكن في تاريخ الإسلام — مسجد الحرام بمدينة مكة المكرمة.",
+            "هذه الهدية تذكّر بالأحداث الروحية المتعلقة بالكعبة وجميع الأماكن المقدسة هناك.",
+            PANEL_NOTE.ar
+          ],
+          en:[
+            "We are honored to present you this souvenir depicting the beauty of Al-Haram Mosque in Mecca — one of the holiest places in Islamic history.",
+            "This gift serves as a reminder of the spiritual heritage and historical events connected to the Kaaba and the sacred sites of Mecca.",
+            PANEL_NOTE.en
+          ],
+          ru:[
+            "С почтением представляем вам сувенир, передающий красоту мечети аль-Харам в Мекке — одного из самых священных мест в истории ислама.",
+            "Этот подарок напоминает о духовном наследии и исторических событиях, связанных с Каабой и святынями Мекки.",
+            PANEL_NOTE.ru
+          ]
+        }
+      },
+      {
+        photos:["nabawi-1", { src:"nabawi-room", tag:"room" }, "nabawi-2", "nabawi-3", "nabawi-4", "panel-back", { src:"nabawi-box", tag:"box" }],
+        name:{ ar:"المسجد النبوي", en:"Al-Masjid an-Nabawi", ru:"Мечеть Пророка" },
+        desc:{
+          ar:[
+            "نُهديكم بكل احترام تذكارًا جميلاً يُجسّد روعة المسجد النبوي الشريف، أحد أقدس الأماكن في تاريخ الإسلام.",
+            "هذا الإهداء يذكّر بالإرث الروحي والذكريات التاريخية لنبينا محمد ﷺ.",
+            PANEL_NOTE.ar
+          ],
+          en:[
+            "We respectfully present to you a beautiful souvenir depicting the noble view of the Prophet’s Mosque, one of the holiest places in Islamic history.",
+            "This gift serves as a special remembrance of the spiritual legacy and historical heritage of Prophet Muhammad (peace be upon him).",
+            PANEL_NOTE.en
+          ],
+          ru:[
+            "С уважением представляем вам красивый сувенир, передающий благородный облик Мечети Пророка — одного из самых священных мест в истории ислама.",
+            "Этот подарок — особая память о духовном и историческом наследии Пророка Мухаммада (мир ему и благословение Аллаха).",
+            PANEL_NOTE.ru
+          ]
+        }
+      },
+      {
+        photos:["dhikr-5", { src:"dhikr-room", tag:"room" }, "dhikr-2", "dhikr-3", "dhikr-4", "dhikr-1", { src:"dhikr-box", tag:"box" }],
+        name:{ ar:"طقم لوحات الذِّكر", en:"Dhikr panel set", ru:"Набор панно «Зикр»" },
+        desc:{
+          ar:[
+            "طقم من ثلاث لوحات بارزة بالخط الكوفي المربع: «سبحان الله» و«الحمد لله» و«الله أكبر» — أذكار تُقال بعد كل صلاة.",
+            "حروف خضراء داكنة فوق خلفية ذات ملمس جلدي، وجزء من كل عبارة مُبرز باللون الذهبي داخل إطار بحافة ذهبية. على كل لوحة لوحة اسم صغيرة ذهبية اللون. تأتي الثلاث معًا في علبة هدايا واحدة."
+          ],
+          en:[
+            "A set of three relief panels in square Kufic script: “Subhanallah”, “Alhamdulillah” and “Allahu Akbar” — the words of remembrance said after every prayer.",
+            "Deep green letters over a leather-textured ground, with part of each inscription picked out in gold inside a gold-edged frame. Each panel carries a small gold-coloured nameplate. The three come together in one gift box."
+          ],
+          ru:[
+            "Набор из трёх рельефных панно квадратным куфическим письмом: «СубханАллах», «Альхамдулиллях» и «Аллаху Акбар» — слова поминания, которые произносят после каждой молитвы.",
+            "Тёмно-зелёные буквы над фоном с фактурой кожи, часть каждой надписи выделена золотом, по краю идёт золотая рамка. На каждом панно — небольшая золотистая табличка с названием. Все три поставляются в одной подарочной коробке."
+          ]
+        }
+      },
+      {
+        photos:["mashallah-1", { src:"mashallah-room", tag:"room" }, "mashallah-2", "mashallah-3", "mashallah-4", { src:"mashallah-box", tag:"box" }, { src:"mashallah-bag", tag:"box" }],
+        name:{ ar:"لوحة «ما شاء الله»", en:"“Mashallah” panel", ru:"Панно «Машаллах»" },
+        desc:{
+          ar:[
+            "لوحة بارزة تحمل عبارة «ما شاء الله» بالخط الكوفي المربع.",
+            "حروف خضراء داكنة ترتفع فوق خلفية ذات ملمس جلدي، ولفظ الجلالة مُبرز باللون الذهبي داخل إطار بحافة ذهبية. هدية للبيت تذكّر بالشكر والبركة. تأتي في علبة خضراء من Hassa Gifts مع كيس مطابق."
+          ],
+          en:[
+            "A relief panel with the words “Ma sha Allah” — “what Allah has willed” — set in square Kufic script.",
+            "Deep green letters rise over a leather-textured ground, with the name of Allah picked out in gold inside a gold-edged frame. A gift for the home that keeps gratitude and blessing in view. Packed in a green Hassa Gifts box with a matching bag."
+          ],
+          ru:[
+            "Рельефное панно с надписью «Ма ша Аллах» — «так пожелал Аллах» — квадратным куфическим письмом.",
+            "Тёмно-зелёные буквы выступают над фоном с фактурой кожи, имя Аллаха выделено золотом, по краю идёт золотая рамка. Подарок для дома, который напоминает о благодарности и благословении. Поставляется в зелёной коробке Hassa Gifts с пакетом."
+          ]
+        }
+      }
+    ],
+    souvenirs: [
+      {
+        photos:["key-1", { src:"key-room", tag:"room" }, "key-2", "key-3", "key-4", "key-5", { src:"key-box", tag:"box" }],
+        name:{ ar:"مفتاح الكعبة المشرفة", en:"The Key of the Holy Kaaba", ru:"Ключ Святой Каабы" },
+        desc:{
+          ar:[
+            "ونحن بكل فخر وإجلال نقدم لكم نسخة من مفتاح الكعبة المشرفة مع ستار بابها. إنها هدية تعبّر عن أعمق معاني الاحترام، ونرجو أن تكون لكم تذكارًا يذكركم بعظمة هذا المكان المقدس، ويديم عليكم الخير والبركة.",
+            "مصنوعة من الحديد المطلي بالذهب عيار 24 قيراط. تأتي في صندوق خشبي."
+          ],
+          en:[
+            "With great pride and reverence, we present to you a replica of the Holy Kaaba key along with its door curtain. This is a gift that expresses the deepest meanings of respect, and we hope it will serve as a reminder of the magnificence of this sacred place, bringing goodness and blessings to you.",
+            "Made of iron coated with 24-karat gold. It comes in a wooden box."
+          ],
+          ru:[
+            "С огромной гордостью и уважением мы представляем вам реплику ключа Святой Каабы вместе с занавесом её двери. Этот подарок выражает глубочайшие чувства уважения, и мы надеемся, что он станет для вас напоминанием о величии этого святого места и принесёт вам благословение и удачу.",
+            "Ключ изготовлен из железа, покрытого 24-каратным золотом. Поставляется в деревянной шкатулке."
+          ]
+        },
+        more:{
+          ar:[
+            "العناية بالكعبة المشرفة والقيام بشؤونها وحفظ مفتاحها وفتحها عند الحاجة وغسلها وكسوتها واستقبال زوارها مهمة قدسية عبر العصور.",
+            "قبل الإسلام كانت هذه الوظيفة تتداول بين القبائل العربية، وكانت شرفًا عظيمًا لمن يقوم بها. وأكد النبي محمد صلى الله عليه وسلم على أهمية هذه السدانة حيث أبقى المفتاح بيد بني شيبة الذين كانوا يقومون بها قبل الإسلام قائلًا: «خذوها يا بني طلحة، خالدة تالدة، لا ينزعها منكم إلا ظالم.» من ذلك اليوم يحمل هذا الشرف بنو شيبة ويؤدون الأمانة بغاية الاهتمام من جيل إلى جيل.",
+            "المفتاح الذي بين يديك تم تصميمه على أساس مفتاح الكعبة الذي صُنع في عهد السلطان الملك الناصر فرج بن برقوق. هذا المفتاح محفوظ حالياً في قسم الفنون الإسلامية بمتحف اللوفر في باريس، فرنسا. صُنع من الحديد في مصر بين عامي 1399 و1412 تقريباً، وزُينت كتاباته بالذهب والفضة. طوله 34 سم، عرضه 10.3 سم، وزنه 1.112 كغ.",
+            "مكتوب على المفتاح آيات من القرآن:",
+            "﴿إِنَّ اللَّهَ يَأْمُرُكُمْ أَن تُؤَدُّوا الْأَمَانَاتِ إِلَىٰ أَهْلِهَا وَإِذَا حَكَمْتُم بَيْنَ النَّاسِ أَن تَحْكُمُوا بِالْعَدْلِ﴾ — سورة النساء، الآية 58",
+            "﴿إِنَّا فَتَحْنَا لَكَ فَتْحًا مُّبِينًا﴾ ﴿وَيَنصُرَكَ اللَّهُ نَصْرًا عَزِيزًا﴾ — سورة الفتح، الآيات 1–3",
+            "﴿نَصْرٌ مِّنَ اللَّهِ وَفَتْحٌ قَرِيبٌ وَبَشِّرِ الْمُؤْمِنِينَ﴾ — سورة الصف، الآية 13",
+            "﴿وَمَا تَوْفِيقِي إِلَّا بِاللَّهِ﴾ — سورة هود، الآية 88"
+          ],
+          en:[
+            "Taking care of the Holy Kaaba, managing its affairs, safeguarding its key, opening it when necessary, washing it, covering it, and welcoming its visitors has been a sacred duty throughout the ages.",
+            "Before Islam, this duty rotated among Arab tribes and was considered a great honor for those who carried it out. The Prophet Muhammad (peace be upon him) emphasized the importance of this guardianship, keeping the key with the Banu Shaybah, who held the responsibility before Islam, saying: “Take it, O Banu Talhah, as a perpetual inheritance; no one will take it from you except a wrongdoer.” From that day, the honor has remained with the Banu Shaybah, who have diligently upheld this trust, passing it from generation to generation.",
+            "The key in your hands is designed based on the key of the Kaaba that was made during the reign of Sultan Al-Malik Al-Nasir Faraj ibn Barquq. This key is currently preserved in the Islamic Arts section of the Louvre Museum in Paris, France. It was made of iron in Egypt between 1399 and 1412, and its inscriptions are adorned with gold and silver. It is 34 cm long, 10.3 cm wide, and weighs 1.112 kg.",
+            "Engraved on the key are Quranic verses:",
+            "“Indeed, Allah commands you to render trusts to whom they are due and when you judge between people to judge with justice.” (Surah An-Nisa, Ayah 58)",
+            "“Indeed, We have given you a clear conquest that Allah may aid you with a mighty victory.” (Surah Al-Fath, Ayahs 1–3)",
+            "“Victory from Allah and an imminent conquest; and give good tidings to the believers.” (Surah As-Saff, Ayah 13)",
+            "“And my success is not but through Allah.” (Surah Hud, Ayah 88)"
+          ],
+          ru:[
+            "Забота о Святой Каабе, управление её делами, хранение ключа, открытие её при необходимости, омовение, покрытие и приём её посетителей – это священная обязанность на протяжении веков.",
+            "До ислама эта обязанность переходила от одного арабского племени к другому и считалась великой честью. Пророк Мухаммад (мир ему и благословение Аллаха) подчеркнул важность этой миссии, оставив ключ в руках рода Бани Шейба, которые несли эту ответственность до ислама, сказав: «Возьмите это, о, Бани Тальха, это вечное наследие; его заберёт у вас только несправедливый человек.» С тех пор эта честь осталась у рода Бани Шейба, которые передают эту обязанность из поколения в поколение с величайшей заботой.",
+            "Ключ, который находится у вас в руках, был разработан на основе ключа Каабы, изготовленного во времена правления султана ан-Насира Фараджа ибн Баркука. Этот ключ в настоящее время хранится в отделе исламского искусства Лувра в Париже, Франция. Он был изготовлен из железа в Египте в период между 1399 и 1412 годами, его надписи украшены золотом и серебром. Длина ключа – 34 см, ширина – 10,3 см, вес – 1,112 кг.",
+            "На ключе выгравированы аяты из Корана:",
+            "«Воистину, Аллах велит вам возвращать доверенное имущество его владельцам и если вы судите между людьми – судить справедливо.» (Сура ан-Ниса, аят 58)",
+            "«Воистину, Мы даровали тебе явную победу, чтобы Аллах помог тебе великой победой.» (Сура аль-Фатх, аяты 1–3)",
+            "«Помощь от Аллаха и близкая победа! И обрадуй верующих.» (Сура ас-Сафф, аят 13)",
+            "«Мой успех возможен только с помощью Аллаха.» (Сура Худ, аят 88)"
+          ]
+        }
+      },
+      {
+        photos:[
+          { src:"makkah-gold-front", tag:"gold" }, { src:"makkah-room", tag:"room" }, { src:"makkah-gold-back", tag:"gold" },
+          { src:"makkah-silver-front", tag:"silver" }, { src:"makkah-silver-back", tag:"silver" },
+          { src:"makkah-gold-box", tag:"box" }, { src:"makkah-silver-box", tag:"box" }
+        ],
+        name:{ ar:"معلّقة «مكة»", en:"“Makkah” pendant", ru:"Подвеска «Мекка»" },
+        desc:{
+          ar:[
+            "ميدالية ذات وجهين تدور داخل حلقتها: على أحد الوجهين الكعبة المشرفة والمسجد الحرام بنقش بارز على خلفية سوداء، وعلى الآخر دعاء السفر حول زخرفة يتوسطها حجر أخضر.",
+            "تنتهي بشرّابة من السلاسل ومشبك للتعليق، وتتوفر باللون الذهبي أو الفضي. تأتي في علبة هدايا سوداء مع خيط للتعليق."
+          ],
+          en:[
+            "A two-sided medallion that turns inside its ring: one side shows the Kaaba and the Sacred Mosque in relief on a black ground, the other carries the supplication for travel around an ornament with a green stone at its centre.",
+            "Finished with a chain tassel and a clasp, in a gold or a silver tone. It comes in a black gift box with a cord for hanging."
+          ],
+          ru:[
+            "Двусторонний медальон, который вращается в кольце: на одной стороне — рельеф Каабы и Заповедной мечети на чёрном фоне, на другой — дуа путника вокруг орнамента с зелёным камнем в центре.",
+            "Дополнен кистью из цепочек и карабином, в золотистом или серебристом цвете. Поставляется в чёрной подарочной коробке со шнурком для подвешивания."
+          ]
+        }
+      },
+      {
+        photos:[
+          { src:"madinah-gold-front", tag:"gold" }, { src:"madinah-room", tag:"room" }, { src:"madinah-gold-back", tag:"gold" },
+          { src:"madinah-silver-front", tag:"silver" }, { src:"madinah-silver-back", tag:"silver" },
+          { src:"madinah-gold-box", tag:"box" }, { src:"madinah-silver-box", tag:"box" }
+        ],
+        name:{ ar:"معلّقة «المدينة»", en:"“Madinah” pendant", ru:"Подвеска «Медина»" },
+        desc:{
+          ar:[
+            "ميدالية ذات وجهين تدور داخل حلقتها: على أحد الوجهين المسجد النبوي بقبته الخضراء ومئذنته بنقش بارز على خلفية سوداء، وعلى الآخر دعاء السفر حول زخرفة يتوسطها حجر أخضر.",
+            "تنتهي بشرّابة من السلاسل ومشبك للتعليق، وتتوفر باللون الذهبي أو الفضي. تأتي في علبة هدايا سوداء مع خيط للتعليق."
+          ],
+          en:[
+            "A two-sided medallion that turns inside its ring: one side shows the Prophet’s Mosque with its green dome and minaret in relief on a black ground, the other carries the supplication for travel around an ornament with a green stone at its centre.",
+            "Finished with a chain tassel and a clasp, in a gold or a silver tone. It comes in a black gift box with a cord for hanging."
+          ],
+          ru:[
+            "Двусторонний медальон, который вращается в кольце: на одной стороне — рельеф Мечети Пророка с зелёным куполом и минаретом на чёрном фоне, на другой — дуа путника вокруг орнамента с зелёным камнем в центре.",
+            "Дополнен кистью из цепочек и карабином, в золотистом или серебристом цвете. Поставляется в чёрной подарочной коробке со шнурком для подвешивания."
+          ]
+        }
+      },
+      {
+        photos:["barakah-1", { src:"barakah-room", tag:"room" }, "barakah-2", "barakah-3", "barakah-4", { src:"barakah-box", tag:"box" }, { src:"barakah-box2", tag:"box" }],
+        name:{ ar:"Bowl of Barakah", en:"Bowl of Barakah", ru:"Bowl of Barakah" },
+        desc:{
+          ar:[
+            "«Bowl of Barakah» أي وعاء البركة: إناء زخرفي يُهدى تمنّيًا للخير والبركة في البيت.",
+            "يحيط بالإناء شريط من الخط العربي يحمل الآية 39 من سورة سبأ عن الرزق، فوق مقابض مزخرفة وأحجار بلون الفيروز، ويرتكز على قاعدة مثمّنة. يأتي في علبة هدايا زرقاء أو سوداء."
+          ],
+          en:[
+            "Bowl of Barakah means a vessel of blessing: a decorative bowl given as a wish of abundance and barakah for the home.",
+            "A band of Arabic calligraphy circles the bowl with verse 39 of Surah Saba, on provision, above ornamental handles and turquoise-coloured stones, and the piece stands on an eight-sided base. It comes in a gift box, blue or black."
+          ],
+          ru:[
+            "Bowl of Barakah — «чаша бараката», сосуд благодати: декоративная чаша как пожелание достатка и благословения дому.",
+            "Чашу опоясывает лента арабской каллиграфии с 39-м аятом суры «Саба» — об уделе, над узорными ручками и камнями бирюзового цвета; изделие стоит на восьмигранном основании. Поставляется в подарочной коробке — синей или чёрной."
+          ]
+        }
+      }
+    ],
+    rugs: [
+      {
+        photos:[
+          { src:"rug-mihrab-1", tag:"navy" }, { src:"rug-room", tag:"room" }, { src:"rug-mihrab-box", tag:"box" }, { src:"rug-mihrab-3", tag:"burgundy" },
+          { src:"rug-rose-1", tag:"rose" }, { src:"rug-ivory-1", tag:"ivory" }, { src:"rug-red-1", tag:"red" },
+          { src:"rug-black-1", tag:"black" }, { src:"rug-blackgold-1", tag:"blackgold" }, { src:"rug-case", tag:"box" }
+        ],
+        name:{ ar:"سجادة صلاة", en:"Prayer rug", ru:"Молитвенный коврик" },
+        desc:{
+          ar:[
+            "سجادة صلاة بتصميم المحراب أو الزهور، بسبعة ألوان: كحلي، عنّابي، وردي، عاجي، أحمر، أسود، وأسود مع ذهبي. مرّر الصور لرؤية كل لون، واذكر اللون عند الطلب.",
+            RUG_NOTE.ar
+          ],
+          en:[
+            "A prayer rug with a mihrab or floral design, in seven colours: navy, burgundy, rose, ivory, red, black, and black with gold. Swipe the photos to see each one, and tell us the colour when you order.",
+            RUG_NOTE.en
+          ],
+          ru:[
+            "Молитвенный коврик с михрабом или цветочным узором, в семи расцветках: тёмно-синий, бордовый, розовый, слоновая кость, красный, чёрный и чёрный с золотом. Листайте фото, чтобы увидеть каждую, и укажите цвет при заказе.",
+            RUG_NOTE.ru
+          ]
+        }
+      }
+    ]
+  };
+
+  var translations = {
+    ar:{
+      nav_panno:"اللوحات", nav_souvenirs:"التذكارات", nav_rugs:"السجادات", nav_contact:"تواصل معنا",
+      hero_title:"هدايا إسلامية مميزة",
+      cta_panno:"اللوحات الإسلامية", cta_souvenirs:"الهدايا التذكارية", cta_rugs:"سجادات الصلاة",
+      panno_title:"لوحات إسلامية", souv_title:"هدايا تذكارية", rugs_title:"سجادات الصلاة",
+      available_now:"المتوفر حاليًا",
+      order:"اطلب", photo_soon:"الصورة قريبًا", box:"العلبة", room:"في البيت", gold:"ذهبي", silver:"فضي", navy:"كحلي", burgundy:"عنّابي", rose:"وردي", ivory:"عاجي", red:"أحمر", black:"أسود", blackgold:"أسود وذهبي", more:"اقرأ المزيد", box_soon:"صورة العلبة قريبًا", prev:"السابق", next:"التالي",
+      contact_title:"للطلب", contact_text:"راسلنا على واتساب واذكر اسم القطعة التي أعجبتك.",
+      wa_btn:"راسلنا على واتساب", order_msg:"السلام عليكم، أود طلب:",
+      title:"Hassa Gifts — لوحات إسلامية وهدايا تذكارية وسجادات صلاة"
+    },
+    en:{
+      nav_panno:"Panels", nav_souvenirs:"Souvenirs", nav_rugs:"Prayer rugs", nav_contact:"Contact",
+      hero_title:"Unique Islamic gifts",
+      cta_panno:"Islamic panels", cta_souvenirs:"Souvenirs", cta_rugs:"Prayer rugs",
+      panno_title:"Islamic panels", souv_title:"Souvenirs", rugs_title:"Prayer rugs",
+      available_now:"Available now",
+      order:"Order", photo_soon:"Photo coming soon", box:"Box", room:"At home", gold:"Gold", silver:"Silver", navy:"Navy", burgundy:"Burgundy", rose:"Rose", ivory:"Ivory", red:"Red", black:"Black", blackgold:"Black and gold", more:"Read more", box_soon:"Box photo coming soon", prev:"Previous photo", next:"Next photo",
+      contact_title:"To order", contact_text:"Write to us on WhatsApp with the name of the piece you like.",
+      wa_btn:"Write on WhatsApp", order_msg:"Hello, I would like to order:",
+      title:"Hassa Gifts — Islamic panels, souvenirs and prayer rugs"
+    },
+    ru:{
+      nav_panno:"Панно", nav_souvenirs:"Сувениры", nav_rugs:"Коврики", nav_contact:"Контакты",
+      hero_title:"Особенные исламские подарки",
+      cta_panno:"Исламские панно", cta_souvenirs:"Сувениры", cta_rugs:"Молитвенные коврики",
+      panno_title:"Исламские панно", souv_title:"Сувениры", rugs_title:"Молитвенные коврики",
+      available_now:"Сейчас в наличии",
+      order:"Заказать", photo_soon:"Фото скоро", box:"Коробка", room:"В интерьере", gold:"Золото", silver:"Серебро", navy:"Синий", burgundy:"Бордовый", rose:"Розовый", ivory:"Слоновая кость", red:"Красный", black:"Чёрный", blackgold:"Чёрный с золотом", more:"Подробнее", box_soon:"Фото коробки скоро", prev:"Предыдущее фото", next:"Следующее фото",
+      contact_title:"Чтобы заказать", contact_text:"Напишите нам в WhatsApp и укажите название изделия, которое вам понравилось.",
+      wa_btn:"Написать в WhatsApp", order_msg:"Здравствуйте, хочу заказать:",
+      title:"Hassa Gifts — исламские панно, сувениры и молитвенные коврики"
+    }
+  };
+
+  var STORAGE_KEY = "hassa-lang-2";
+
+  function el(tag, cls, text){
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+
+  function buildGallery(slides, name, dict){
+    var gallery = el("div", "gallery");
+    var track = el("div", "track");
+    track.tabIndex = 0;
+    track.setAttribute("role", "group");
+    track.setAttribute("aria-label", name);
+    var nodes = slides.map(function(slide){
+      var node = el("div", "slide");
+      if (slide.src){
+        var shot = el("img", "shot");
+        shot.src = slide.src; shot.loading = "lazy";
+        shot.alt = slide.tag ? name + " — " + dict[slide.tag] : name;
+        node.classList.add("has-shot");
+        node.appendChild(shot);
+      } else {
+        var empty = el("div", "empty");
+        var mark = el("img");
+        mark.src = "images/icon-mark.png"; mark.alt = "";
+        empty.appendChild(mark);
+        empty.appendChild(el("span", "", slide.tag === "box" ? dict.box_soon : dict.photo_soon));
+        node.appendChild(empty);
+      }
+      if (slide.tag && dict[slide.tag]) node.appendChild(el("span", "badge", dict[slide.tag]));
+      track.appendChild(node);
+      return node;
+    });
+    gallery.appendChild(track);
+    if (nodes.length < 2) return gallery;
+
+    var prev = el("button", "nav prev"); prev.type = "button"; prev.setAttribute("aria-label", dict.prev);
+    prev.appendChild(el("span", "", "\u2039"));
+    var next = el("button", "nav next"); next.type = "button"; next.setAttribute("aria-label", dict.next);
+    next.appendChild(el("span", "", "\u203A"));
+    var dots = el("div", "dots");
+    var dotNodes = nodes.map(function(){ return dots.appendChild(el("i")); });
+    gallery.appendChild(prev); gallery.appendChild(next); gallery.appendChild(dots);
+
+    function current(){
+      return Math.max(0, Math.min(nodes.length - 1, Math.round(Math.abs(track.scrollLeft) / (track.clientWidth || 1))));
+    }
+    function mark(i){
+      dotNodes.forEach(function(d, n){ d.classList.toggle("on", n === i); });
+      prev.disabled = i === 0;
+      next.disabled = i === nodes.length - 1;
+    }
+    var idx = 0, busy = null;
+    function go(i){
+      i = Math.max(0, Math.min(nodes.length - 1, i));
+      idx = i; mark(i);
+      clearTimeout(busy);
+      busy = setTimeout(function(){ busy = null; }, 500);
+      var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+      track.scrollTo({ left: nodes[i].offsetLeft, behavior: reduce ? "auto" : "smooth" });
+    }
+    prev.addEventListener("click", function(){ go(idx - 1); });
+    next.addEventListener("click", function(){ go(idx + 1); });
+    track.addEventListener("scroll", function(){
+      if (busy) return;
+      idx = current(); mark(idx);
+    }, { passive:true });
+    track.addEventListener("keydown", function(e){
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      var rtl = document.documentElement.dir === "rtl";
+      var forward = (e.key === "ArrowRight") !== rtl;
+      e.preventDefault();
+      go(idx + (forward ? 1 : -1));
+    });
+    mark(0);
+    return gallery;
+  }
+
+  function renderProducts(lang, dict){
+    document.querySelectorAll("[data-grid]").forEach(function(grid){
+      var list = products[grid.getAttribute("data-grid")] || [];
+      grid.textContent = "";
+      list.forEach(function(item){
+        var name = item.name[lang] || item.name.en;
+        var card = el("article", "product");
+
+        var slides = (item.photos || []).map(function(photo){
+          var one = typeof photo === "string" ? { src:photo } : photo;
+          return { src: one.src ? "images/p/" + one.src + ".webp" : "", tag: one.tag || "" };
+        });
+        card.appendChild(buildGallery(slides, name, dict));
+
+        var info = el("div", "info");
+        info.appendChild(el("h3", "", name));
+        var desc = item.desc && (item.desc[lang] || item.desc.en) || [];
+        desc.forEach(function(text){ info.appendChild(el("p", "desc", text)); });
+        var more = item.more && (item.more[lang] || item.more.en);
+        if (more){
+          var details = el("details", "more");
+          details.appendChild(el("summary", "", dict.more));
+          more.forEach(function(text){ details.appendChild(el("p", "desc", text)); });
+          info.appendChild(details);
+        }
+        if (item.price) info.appendChild(el("span", "price", item.price));
+        var order = el("a", "order", dict.order);
+        order.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(dict.order_msg + " " + name);
+        order.target = "_blank"; order.rel = "noopener";
+        info.appendChild(order);
+        card.appendChild(info);
+
+        grid.appendChild(card);
+      });
+    });
+  }
+
+  function applyLang(lang){
+    if (!translations[lang]) lang = "ar";
+    var dict = translations[lang];
+    var root = document.documentElement;
+    root.lang = lang;
+    root.dir = lang === "ar" ? "rtl" : "ltr";
+
+    document.querySelectorAll("[data-i18n]").forEach(function(node){
+      var key = node.getAttribute("data-i18n");
+      if (dict[key] != null) node.textContent = dict[key];
+    });
+    document.querySelectorAll(".langs button").forEach(function(btn){
+      btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
+    });
+    renderProducts(lang, dict);
+    document.title = dict.title;
+
+    try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) {}
+  }
+
+  document.querySelectorAll(".langs button").forEach(function(btn){
+    btn.addEventListener("click", function(){ applyLang(btn.getAttribute("data-lang")); });
+  });
+
+  var saved = "ar";
+  try { saved = localStorage.getItem(STORAGE_KEY) || "ar"; } catch (e) {}
+  applyLang(saved);
+})();
+</script>
+</body>
+</html>
