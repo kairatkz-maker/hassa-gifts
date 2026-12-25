@@ -78,22 +78,35 @@
   }
   nav.main-nav a:hover{ opacity:1; color:var(--gold-300); }
   nav.main-nav .nav-links{ margin-right:auto; }
-  @media (max-width:760px){ nav.main-nav .nav-links{ display:none; } nav.main-nav{ justify-content:flex-end; } .cart-top{ margin-right:auto; } }
+  @media (max-width:760px){ nav.main-nav .nav-links{ display:none; } nav.main-nav{ justify-content:flex-end; } }
 
-  /* cart icon in the top bar */
-  .cart-top{
-    position:relative; flex:none; width:40px; height:40px; border-radius:50%;
-    display:grid; place-items:center; cursor:pointer;
+  /* collapsible table of contents (phones; wider screens show the links inline) */
+  .menu-toggle{
+    display:none; flex:none; width:40px; height:40px; border-radius:50%;
+    place-items:center; cursor:pointer;
     background:none; border:1px solid rgba(239,225,194,0.3); color:var(--gold-300);
-    transition:border-color .15s, color .15s;
+    transition:border-color .15s, color .15s, background .15s;
   }
-  .cart-top:hover{ border-color:var(--gold-400); color:var(--cream-100); }
-  .cart-top b{
-    position:absolute; top:-5px; right:-5px; min-width:18px; height:18px; padding:0 4px; border-radius:9px;
-    display:grid; place-items:center; background:var(--gold-500); color:var(--green-900);
-    font-family:'Montserrat', sans-serif; font-size:.66rem; font-weight:700; line-height:1;
+  .menu-toggle:hover{ border-color:var(--gold-400); }
+  .menu-toggle path{ transition:transform .2s, opacity .2s; transform-origin:12px 12px; }
+  .menu-toggle[aria-expanded="true"]{ background:var(--gold-500); border-color:var(--gold-500); color:var(--green-900); }
+  .menu-toggle[aria-expanded="true"] .l1{ transform:translateY(5px) rotate(45deg); }
+  .menu-toggle[aria-expanded="true"] .l2{ opacity:0; }
+  .menu-toggle[aria-expanded="true"] .l3{ transform:translateY(-5px) rotate(-45deg); }
+  .menu-panel{
+    position:absolute; top:100%; left:0; right:0;
+    background:#172b2a; border-bottom:1px solid rgba(239,225,194,0.18);
+    box-shadow:0 14px 24px rgba(0,0,0,0.25); padding:4px 0 8px;
   }
-  .cart-top b[hidden]{ display:none; }
+  .menu-panel[hidden]{ display:none; }
+  .menu-panel a{
+    display:block; padding:15px 22px; color:var(--cream-100); text-decoration:none; font-size:1.02rem;
+    border-top:1px solid rgba(239,225,194,0.09);
+  }
+  .menu-panel a:first-child{ border-top:0; }
+  .menu-panel a:active{ background:rgba(239,225,194,0.08); color:var(--gold-300); }
+  @media (max-width:760px){ .menu-toggle{ display:grid; margin-right:auto; } }
+  @media (min-width:761px){ .menu-panel{ display:none; } }
 
   .langs{ display:flex; gap:4px; }
   .langs button{
@@ -315,9 +328,8 @@
         <a href="#rugs" data-i18n="nav_rugs">Prayer rugs</a>
         <a href="#contact" data-i18n="nav_contact">Contact</a>
       </span>
-      <button type="button" class="cart-top" id="cart-top" aria-label="Cart">
-        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.3l2.1 10.1a1.6 1.6 0 0 0 1.6 1.3h7.7a1.6 1.6 0 0 0 1.6-1.3L19.6 7H6"/><circle cx="9.6" cy="19.4" r="1.3"/><circle cx="16.9" cy="19.4" r="1.3"/></svg>
-        <b id="cart-top-count" hidden>0</b>
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu-panel">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/></svg>
       </button>
       <div class="langs" role="group" aria-label="Language">
         <button type="button" data-lang="ar" lang="ar" class="active">عربي</button>
@@ -326,6 +338,12 @@
       </div>
     </nav>
   </div>
+  <nav class="menu-panel" id="menu-panel" hidden>
+    <a href="#panno" data-i18n="nav_panno">Panels</a>
+    <a href="#souvenirs" data-i18n="nav_souvenirs">Souvenirs</a>
+    <a href="#rugs" data-i18n="nav_rugs">Prayer rugs</a>
+    <a href="#contact" data-i18n="nav_contact">Contact</a>
+  </nav>
 </header>
 
 <main id="top">
@@ -665,7 +683,7 @@
       cta_panno:"اللوحات الإسلامية", cta_souvenirs:"الهدايا التذكارية", cta_rugs:"سجادات الصلاة",
       panno_title:"لوحات إسلامية", souv_title:"هدايا تذكارية", rugs_title:"سجادات الصلاة",
       available_now:"المتوفر حاليًا",
-      add:"أضف إلى السلة", added:"أُضيف ✓", cart:"السلة", cart_title:"سلة الطلب", cart_empty:"السلة فارغة. أضف القطعة التي أعجبتك.", cart_send:"اطلب عبر واتساب", cart_clear:"إفراغ السلة", colour:"اللون", close:"إغلاق", less:"أقل", plus:"أكثر",
+      add:"أضف إلى السلة", added:"أُضيف ✓", cart:"السلة", menu:"محتويات الموقع", cart_title:"سلة الطلب", cart_empty:"السلة فارغة. أضف القطعة التي أعجبتك.", cart_send:"اطلب عبر واتساب", cart_clear:"إفراغ السلة", colour:"اللون", close:"إغلاق", less:"أقل", plus:"أكثر",
       photo_soon:"الصورة قريبًا", box:"العلبة", room:"في البيت", car:"في السيارة", gold:"ذهبي", silver:"فضي", navy:"كحلي", burgundy:"عنّابي", rose:"وردي", ivory:"عاجي", red:"أحمر", black:"أسود", blackgold:"أسود وذهبي", more:"اقرأ المزيد", box_soon:"صورة العلبة قريبًا", prev:"السابق", next:"التالي",
       contact_title:"للطلب", contact_text:"أضف ما أعجبك إلى السلة وأرسل الطلب عبر واتساب، أو راسلنا مباشرة.", contact_wholesale:"نبيع بالجملة أيضًا.",
       wa_btn:"راسلنا على واتساب", order_msg:"السلام عليكم، أود طلب:",
@@ -677,7 +695,7 @@
       cta_panno:"Islamic panels", cta_souvenirs:"Souvenirs", cta_rugs:"Prayer rugs",
       panno_title:"Islamic panels", souv_title:"Souvenirs", rugs_title:"Prayer rugs",
       available_now:"Available now",
-      add:"Add to cart", added:"Added ✓", cart:"Cart", cart_title:"Your cart", cart_empty:"Your cart is empty. Add a piece you like.", cart_send:"Order on WhatsApp", cart_clear:"Clear cart", colour:"Colour", close:"Close", less:"One fewer", plus:"One more",
+      add:"Add to cart", added:"Added ✓", cart:"Cart", menu:"Contents", cart_title:"Your cart", cart_empty:"Your cart is empty. Add a piece you like.", cart_send:"Order on WhatsApp", cart_clear:"Clear cart", colour:"Colour", close:"Close", less:"One fewer", plus:"One more",
       photo_soon:"Photo coming soon", box:"Box", room:"At home", car:"In the car", gold:"Gold", silver:"Silver", navy:"Navy", burgundy:"Burgundy", rose:"Rose", ivory:"Ivory", red:"Red", black:"Black", blackgold:"Black and gold", more:"Read more", box_soon:"Box photo coming soon", prev:"Previous photo", next:"Next photo",
       contact_title:"To order", contact_text:"Add what you like to the cart and send the order on WhatsApp, or simply write to us.", contact_wholesale:"Wholesale orders are welcome too.",
       wa_btn:"Write on WhatsApp", order_msg:"Hello, I would like to order:",
@@ -689,7 +707,7 @@
       cta_panno:"Исламские панно", cta_souvenirs:"Сувениры", cta_rugs:"Молитвенные коврики",
       panno_title:"Исламские панно", souv_title:"Сувениры", rugs_title:"Молитвенные коврики",
       available_now:"Сейчас в наличии",
-      add:"В корзину", added:"Добавлено ✓", cart:"Корзина", cart_title:"Ваша корзина", cart_empty:"Корзина пуста. Добавьте понравившееся изделие.", cart_send:"Заказать в WhatsApp", cart_clear:"Очистить корзину", colour:"Цвет", close:"Закрыть", less:"Меньше", plus:"Больше",
+      add:"В корзину", added:"Добавлено ✓", cart:"Корзина", menu:"Содержание", cart_title:"Ваша корзина", cart_empty:"Корзина пуста. Добавьте понравившееся изделие.", cart_send:"Заказать в WhatsApp", cart_clear:"Очистить корзину", colour:"Цвет", close:"Закрыть", less:"Меньше", plus:"Больше",
       photo_soon:"Фото скоро", box:"Коробка", room:"В интерьере", car:"В автомобиле", gold:"Золото", silver:"Серебро", navy:"Синий", burgundy:"Бордовый", rose:"Розовый", ivory:"Слоновая кость", red:"Красный", black:"Чёрный", blackgold:"Чёрный с золотом", more:"Подробнее", box_soon:"Фото коробки скоро", prev:"Предыдущее фото", next:"Следующее фото",
       contact_title:"Чтобы заказать", contact_text:"Добавьте понравившееся в корзину и отправьте заказ в WhatsApp или просто напишите нам.", contact_wholesale:"Продаём также оптом.",
       wa_btn:"Написать в WhatsApp", order_msg:"Здравствуйте, хочу заказать:",
@@ -891,9 +909,7 @@
     open.hidden = total === 0;
     document.body.classList.toggle("has-cart", total > 0);
     document.getElementById("cart-count").textContent = total;
-    var topCount = document.getElementById("cart-top-count");
-    topCount.textContent = total; topCount.hidden = total === 0;
-    document.getElementById("cart-top").setAttribute("aria-label", dict.cart + (total ? " (" + total + ")" : ""));
+    document.getElementById("menu-toggle").setAttribute("aria-label", dict.menu);
     document.getElementById("cart-close").setAttribute("aria-label", dict.close);
 
     var list = document.getElementById("cart-list");
@@ -925,7 +941,14 @@
   }
   function openCart(){ cartDialog.showModal(); cartDialog.focus(); }
   document.getElementById("cart-open").addEventListener("click", openCart);
-  document.getElementById("cart-top").addEventListener("click", openCart);
+
+  // collapsible table of contents
+  var menuBtn = document.getElementById("menu-toggle"), menuPanel = document.getElementById("menu-panel");
+  function setMenu(open){ menuPanel.hidden = !open; menuBtn.setAttribute("aria-expanded", open ? "true" : "false"); }
+  menuBtn.addEventListener("click", function(e){ e.stopPropagation(); setMenu(menuPanel.hidden); });
+  menuPanel.addEventListener("click", function(e){ if (e.target.closest("a")) setMenu(false); });
+  document.addEventListener("click", function(e){ if (!menuPanel.hidden && !e.target.closest(".site-header")) setMenu(false); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !menuPanel.hidden){ setMenu(false); menuBtn.focus(); } });
   document.getElementById("cart-close").addEventListener("click", function(){ cartDialog.close(); });
   cartDialog.addEventListener("click", function(event){ if (event.target === cartDialog) cartDialog.close(); });
   document.getElementById("cart-clear").addEventListener("click", function(){ cart = []; saveCart(); renderCart(); });
